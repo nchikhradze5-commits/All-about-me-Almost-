@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nanuka Chikhradze — Welcome to My Little World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090612;
+      --glass-bg: rgba(16, 12, 30, 0.62);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --accent-pink: #ff4fa3;
+      --accent-purple: #a855f7;
+      --text-main: #f8f7fc;
+      --text-muted: #d6d0e6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Fixed Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.1rem 6%;
+      background: rgba(9, 6, 18, 0.6);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.6rem;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-pink);
+    }
+
+    /* Full-Page Sections */
+    .page-section {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6.5rem 6% 4.5rem;
+      overflow: hidden;
+      background: radial-gradient(circle at 20% 25%, #2b1354 0%, #120929 50%, #070410 100%);
+    }
+
+    #page3 {
+      background: radial-gradient(circle at 50% 40%, #4a1238 0%, #1d0924 55%, #080410 100%);
+    }
+
+    .bg-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .video-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(12, 8, 26, 0.42) 0%, rgba(7, 5, 16, 0.8) 100%);
+      z-index: 1;
+    }
+
+    .video-overlay.pink-tint {
+      background: radial-gradient(circle at center, rgba(25, 10, 32, 0.35) 0%, rgba(8, 5, 16, 0.78) 100%);
+    }
+
+    .content-wrapper {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      width: 100%;
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 2.8rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    /* PAGE 1: HERO */
+    .hero-card {
+      max-width: 780px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 6vw, 4.7rem);
+      font-weight: 700;
+      line-height: 1.08;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #ffffff 20%, #e9d5ff 65%, #ff85c0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.4rem, 2.8vw, 2rem);
+      color: var(--accent-pink);
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-story {
+      font-size: 1.08rem;
+      color: var(--text-main);
+      font-weight: 300;
+      line-height: 1.85;
+      max-width: 650px;
+      margin: 0 auto 2rem;
+    }
+
+    .scroll-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.8rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .scroll-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(255, 79, 163, 0.4);
+    }
+
+    /* PAGE 2: LIFE & PASSIONS */
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.4rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.4rem;
+    }
+
+    .life-card {
+      background: rgba(18, 14, 34, 0.75);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .life-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 79, 163, 0.45);
+    }
+
+    .life-card img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+      background-color: #18122b;
+    }
+
+    .life-card-body {
+      padding: 1.35rem 1.5rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .life-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-pink);
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+
+    .life-card-body p {
+      font-size: 0.96rem;
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    .col-4 { grid-column: span 4; }
+    .col-6 { grid-column: span 6; }
+
+    /* PAGE 3: SEPARATE PAGE FOR LINKEDIN */
+    .linkedin-center-box {
+      background: rgba(16, 12, 28, 0.78);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 79, 163, 0.5);
+      border-radius: 28px;
+      padding: 3.4rem 2.8rem;
+      text-align: center;
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.65);
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .linkedin-center-box h2 {
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      margin-bottom: 0.8rem;
+      color: #fff;
+    }
+
+    .linkedin-center-box p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .linkedin-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 1rem 2.6rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff4fa3, #a855f7);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.03em;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .linkedin-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 14px 35px rgba(255, 79, 163, 0.5);
+    }
+
+    /* PAGE 4: WORK PORTALS */
+    .work-portals {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.8rem;
+      width: 100%;
+    }
+
+    .portal-card {
+      background: rgba(16, 12, 28, 0.78);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 24px;
+      padding: 2.8rem 2.4rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      text-align: left;
+    }
+
+    .portal-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 79, 163, 0.16), rgba(168, 85, 247, 0.12));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .portal-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent-pink);
+      box-shadow: 0 18px 45px rgba(255, 79, 163, 0.22);
+    }
+
+    .portal-card:hover::before {
+      opacity: 1;
+    }
+
+    .portal-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-pink);
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+
+    .portal-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 2.7rem);
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .portal-arrow {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.4rem;
+      transition: transform 0.3s ease;
+    }
+
+    .portal-card:hover .portal-arrow {
+      transform: translateX(6px);
+    }
+
+    .portal-desc {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* DEDICATED SUB-PAGES (SPA Views for Work Experiences & My Work) */
+    .subpage-view {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: radial-gradient(circle at top right, #1f1135 0%, #090612 65%);
+      overflow-y: auto;
+      padding: 3rem 6% 5rem;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .subpage-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .subpage-container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      padding: 0.7rem 1.4rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 2.2rem;
+      transition: background 0.25s ease;
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 79, 163, 0.25);
+      border-color: var(--accent-pink);
+    }
+
+    .subpage-title {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #fff, #f5d0fe);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subpage-subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 2.8rem;
+    }
+
+    /* Timeline / Experience Cards */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+
+    .exp-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-left: 4px solid var(--accent-pink);
+      border-radius: 18px;
+      padding: 2rem;
+    }
+
+    .exp-date {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-pink);
+      margin-bottom: 0.4rem;
+    }
+
+    .exp-role {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.2rem;
+    }
+
+    .exp-company {
+      font-size: 0.95rem;
+      color: #d8b4fe;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .exp-text {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      line-height: 1.75;
+    }
+
+    /* Campaign Grid */
+    .campaign-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.6rem;
+    }
+
+    .campaign-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .campaign-badge {
+      align-self: flex-start;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(168, 85, 247, 0.22);
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      color: #e9d5ff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 1rem;
+    }
+
+    .campaign-card h3 {
+      font-size: 1.75rem;
+      margin-bottom: 0.65rem;
+      color: #fff;
+    }
+
+    .campaign-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .campaign-link {
+      display: inline-block;
+      color: var(--accent-pink);
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+
+    .campaign-link:hover {
+      text-decoration: underline;
+    }
+
+    /* POPUP GAME MODAL (Opens Immediately) */
+    .game-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(5, 3, 12, 0.88);
+      backdrop-filter: blur(16px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .game-modal {
+      background: linear-gradient(145deg, #17102b, #0d091a);
+      border: 1px solid rgba(255, 79, 163, 0.45);
+      border-radius: 26px;
+      padding: 2.5rem 2rem;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 25px 70px rgba(255, 79, 163, 0.25);
+      animation: popIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .game-modal h2 {
+      font-size: 2rem;
+      line-height: 1.2;
+      margin-bottom: 0.6rem;
+      color: #fff;
+    }
+
+    .game-sub {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .rps-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .rps-btn {
+      flex: 1;
+      padding: 1rem 0.6rem;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .rps-btn span {
+      display: block;
+      font-size: 1.8rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .rps-btn:hover {
+      background: rgba(255, 79, 163, 0.2);
+      border-color: var(--accent-pink);
+      transform: translateY(-3px);
+    }
+
+    .game-result-box {
+      display: none;
+      background: rgba(255, 79, 163, 0.14);
+      border: 1px solid rgba(255, 79, 163, 0.45);
+      border-radius: 16px;
+      padding: 1.2rem;
+      margin-top: 1rem;
+    }
+
+    .game-result-box.visible {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .game-result-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent-pink);
+      margin-bottom: 0.35rem;
+    }
+
+    .game-result-text {
+      font-size: 0.92rem;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+
+    .enter-site-btn {
+      padding: 0.75rem 1.8rem;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--accent-pink), var(--accent-purple));
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .enter-site-btn:hover {
+      transform: scale(1.04);
+    }
+
+    @media (max-width: 900px) {
+      .col-4, .col-6 { grid-column: span 12; }
+      .work-portals { grid-template-columns: 1fr; }
+      .glass-card { padding: 2rem 1.4rem; }
+      .nav-links { gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- RIGGED MINI-GAME POPUP (Appears immediately on open) -->
+  <div class="game-modal-backdrop" id="gameModal">
+    <div class="game-modal">
+      <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">🎲</div>
+      <h2>"Let's play—if you lose, you hire me"</h2>
+      <p class="game-sub">Pick Rock, Paper, or Scissors to test your luck against Nanuka:</p>
+
+      <div class="rps-buttons" id="rpsChoices">
+        <button class="rps-btn" onclick="playRiggedGame('Rock')">
+          <span>✊</span>Rock
+        </button>
+        <button class="rps-btn" onclick="playRiggedGame('Paper')">
+          <span>✋</span>Paper
+        </button>
+        <button class="rps-btn" onclick="playRiggedGame('Scissors')">
+          <span>✌️</span>Scissors
+        </button>
+      </div>
+
+      <div class="game-result-box" id="gameResultBox">
+        <div class="game-result-title" id="resultTitle">You Lost! 😉</div>
+        <p class="game-result-text" id="resultMessage"></p>
+        <button class="enter-site-btn" onclick="closeGameModal()">Enter My Little World →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <a href="#page1" class="nav-logo">Nanuka Chikhradze</a>
+    <div class="nav-links">
+      <a href="#page1">Intro</a>
+      <a href="#page2">My World</a>
+      <a href="#page3">LinkedIn</a>
+      <a href="#page4">My Work</a>
+    </div>
+  </nav>
+
+  <!-- PAGE 1: WELCOME & INTRO -->
+  <section class="page-section" id="page1">
+    <video class="bg-video" src="From Klickpin.com- Cozy Pinterest marketing ideas for a polished look people will notice with simple details that elevate the final look-pin-id-10.mp4" autoplay muted loop playsinline preload="auto"></video>
+    <div class="video-overlay"></div>
+
+    <div class="content-wrapper">
+      <div class="glass-card hero-card">
+        <h1 class="hero-title">Welcome to my little world</h1>
+        <p class="hero-subline">hope you enjoy!</p>
+        <p class="hero-story">
+          My name is <strong>Nanuka Chikhradze</strong>, I am 19 years old, and I study PR and Mass Communication. 
+          The reason I chose this field is that I thrive on diversity and art. I am deeply passionate about art, 
+          creation, films, and design, which shows in everything I do, wear, and create.
+        </p>
+        <a href="#page2" class="scroll-btn">Explore Who I Am ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2: PERSONALITY, PASSIONS & GALLERY -->
+  <section class="page-section" id="page2">
+    <video class="bg-video" src="From Klickpin.com- Cozy Pinterest marketing ideas for a polished look people will notice with simple details that elevate the final look-pin-id-10.mp4" autoplay muted loop playsinline preload="auto"></video>
+    <div class="video-overlay"></div>
+
+    <div class="content-wrapper">
+      <div class="section-header">
+        <h2>Beyond the Resume</h2>
+        <p>A few snapshots of what keeps me inspired, moving, and creating</p>
+      </div>
+
+      <div class="bento-grid">
+        <!-- IMG_0121.jpg -->
+        <div class="life-card col-4">
+          <img src="IMG_0121.jpg" data-base="IMG_0121" onerror="fixImageExt(this)" alt="Nanuka enjoying a weekend drink">
+          <div class="life-card-body">
+            <span class="life-tag">Weekends Only</span>
+            <p>This is me, by the way—as you can tell, I enjoy a little drink (only on weekends, of course) 🍷</p>
+          </div>
+        </div>
+
+        <!-- IMG_0120.jpg -->
+        <div class="life-card col-4">
+          <img src="IMG_0120.jpg" data-base="IMG_0120" onerror="fixImageExt(this)" alt="Nanuka hiking in Svaneti">
+          <div class="life-card-body">
+            <span class="life-tag">Svaneti Mountains</span>
+            <p>I enjoy hiking as well (only when I don't have to work for the next three days)—this is me in Svaneti ⛰️</p>
+          </div>
+        </div>
+
+        <!-- IMG_0118.jpg -->
+        <div class="life-card col-4">
+          <img src="IMG_0118.jpg" data-base="IMG_0118" onerror="fixImageExt(this)" alt="Sukhishvili dance rehearsal">
+          <div class="life-card-body">
+            <span class="life-tag">Dance Is Life</span>
+            <p>I am passionate about dancing as well; I would say it is my life—here's to Sukhishvili 🥂</p>
+          </div>
+        </div>
+
+        <!-- IMG_0117.jpg -->
+        <div class="life-card col-6">
+          <img src="IMG_0117.jpg" data-base="IMG_0117" onerror="fixImageExt(this)" alt="Nanuka playing electric guitar">
+          <div class="life-card-body">
+            <span class="life-tag">Creating Sound</span>
+            <p>Oh, I enjoy listening to and making music as well—this is me making some 🎸</p>
+          </div>
+        </div>
+
+        <!-- IMG_0119.jpg -->
+        <div class="life-card col-6">
+          <img src="IMG_0119.jpg" data-base="IMG_0119" onerror="fixImageExt(this)" alt="24,219 minutes listened">
+          <div class="life-card-body">
+            <span class="life-tag">24,219 Minutes & Counting</span>
+            <p>...and here is me listening to billions of tracks 🎧</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 3: SEPARATE PAGE FOR LINKEDIN (Heart with Window Lights Video Background) -->
+  <section class="page-section" id="page3">
+    <video class="bg-video" src="From Klickpin.com- Brilliant Healthy Breakfast Ideas to Refresh Your Routine 21616-pin-id-913878949384497396.mp4" autoplay muted loop playsinline preload="auto"></video>
+    <div class="video-overlay pink-tint"></div>
+
+    <div class="content-wrapper">
+      <div class="linkedin-center-box">
+        <span class="portal-label" style="margin-bottom: 0.8rem;">Let's Connect</span>
+        <h2>This is my LinkedIn profile</h2>
+        <p>Want to see my professional network, endorsements, and full career timeline?</p>
+        <a href="https://www.linkedin.com/in/nanuka-chikhradze-004448440/" target="_blank" rel="noopener noreferrer" class="linkedin-btn">
+          Check it out ↗
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 4: WORK EXPERIENCES & MY WORK PORTALS -->
+  <section class="page-section" id="page4">
+    <div class="content-wrapper">
+      <div class="section-header">
+        <h2>What I Do & What I Create</h2>
+        <p>Click either headline below to explore my full journey</p>
+      </div>
+
+      <div class="work-portals">
+        <!-- Section 1: Clickable Headline -> Opens Work Experiences Page -->
+        <div class="portal-card" onclick="openSubpage('experiencePage')">
+          <span class="portal-label">Section 01</span>
+          <div class="portal-headline">
+            <span>Work Experiences</span>
+            <span class="portal-arrow">→</span>
+          </div>
+          <p class="portal-desc">
+            From teaching debate in Tbilisi public schools and organizing major brand events to Wolt Greece and Dress Gala. Click to read my story.
+          </p>
+        </div>
+
+        <!-- Section 2: Clickable Headline -> Opens My Work / Campaigns Page -->
+        <div class="portal-card" onclick="openSubpage('campaignsPage')">
+          <span class="portal-label">Section 02</span>
+          <div class="portal-headline">
+            <span>My Work</span>
+            <span class="portal-arrow">→</span>
+          </div>
+          <p class="portal-desc">
+            Explore my recent creative campaigns for Frosch, Cannes Lions Georgia (Stan Lee poster), Midea, and video productions.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBPAGE 1: WORK EXPERIENCES -->
+  <div class="subpage-view" id="experiencePage">
+    <div class="subpage-container">
+      <button class="back-btn" onclick="closeSubpages()">← Back to Main Site</button>
+      <h1 class="subpage-title">Work Experiences</h1>
+      <p class="subpage-subtitle">Every role that shaped my communication, creativity, and resilience.</p>
+
+      <div class="timeline">
+        <!-- Current Role: Dress Gala -->
+        <div class="exp-card">
+          <span class="exp-date">Present</span>
+          <h3 class="exp-role">Fashion Consultant & Social Media Manager</h3>
+          <div class="exp-company">Dress Gala Showroom</div>
+          <p class="exp-text">
+            Currently, I work as a fashion consultant at a showroom called <strong>Dress Gala</strong>. I help customers choose the right dress, advise them on what to wear and how to style their accessories, and manage all of our social media platforms—including <strong>Instagram, Facebook, and TikTok</strong>—responding to messages and creating content.
+          </p>
+        </div>
+
+        <!-- Wolt -->
+        <div class="exp-card">
+          <span class="exp-date">March 2026 – September 6, 2026</span>
+          <h3 class="exp-role">Customer Support Specialist (Greece Market)</h3>
+          <div class="exp-company">Wolt</div>
+          <p class="exp-text">
+            My second official job started in March 2026 at <strong>Wolt</strong> as a customer support specialist for Greece—communicating in English, solving problems, and multitasking across three or sometimes four different platforms simultaneously while responding to customers with honesty and, most importantly, patience. Since my degree is in Public Relations, I knew that communicating with the public and helping people during critical moments would be invaluable—and it was. It taught me time management, how to handle high-pressure situations calmly, and how to take full responsibility. Sadly, I had to leave on September 6th because my university schedule could no longer fit my working hours.
+          </p>
+        </div>
+
+        <!-- Event Organizer -->
+        <div class="exp-card">
+          <span class="exp-date">Event Production & Brand Activation</span>
+          <h3 class="exp-role">Event Team Member & Youth Coordinator</h3>
+          <div class="exp-company">Bank of Georgia • TBC • Wendy's Georgia & More</div>
+          <p class="exp-text">
+            I worked as a team member organizing events for <strong>Bank of Georgia, TBC, Wendy's Georgia</strong>, and other major brands, planning every detail from the ground up. I also worked closely with children—planning dedicated kids' events (including for Georgia's Independence Day on May 26th), inventing games for them, and supporting the team wherever needed, including face-painting for the kids.
+          </p>
+        </div>
+
+        <!-- Debate Volunteer -->
+        <div class="exp-card">
+          <span class="exp-date">Volunteering & Public Speaking</span>
+          <h3 class="exp-role">Debate Coach & Public School Volunteer</h3>
+          <div class="exp-company">Georgian Institute for Debates and Education</div>
+          <p class="exp-text">
+            I volunteered in public schools across Tbilisi, Georgia, for the <strong>Georgian Institute for Debates and Education</strong>. As an international debate tournament finalist myself, my role was to visit schools and teach students how to debate, structure persuasive arguments, and speak with confidence.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBPAGE 2: MY WORK / CAMPAIGNS -->
+  <div class="subpage-view" id="campaignsPage">
+    <div class="subpage-container">
+      <button class="back-btn" onclick="closeSubpages()">← Back to Main Site</button>
+      <h1 class="subpage-title">My Work & Campaigns</h1>
+      <p class="subpage-subtitle">Selected advertising concepts, visual posters, and creative campaigns.</p>
+
+      <div class="campaign-grid">
+        <!-- Midea Campaign -->
+        <div class="campaign-card">
+          <div>
+            <span class="campaign-badge">Featured Campaign</span>
+            <h3>Midea Campaign</h3>
+            <p>
+              A complete creative campaign crafted for Midea. Explore the full presentation and visual concept directly on Canva.
+            </p>
+          </div>
+          <a href="https://canva.link/83bbvpenc4hk718" target="_blank" rel="noopener noreferrer" class="campaign-link">
+            View Midea Campaign on Canva ↗
+          </a>
+        </div>
+
+        <!-- Cannes Lions Georgia - Stan Lee -->
+        <div class="campaign-card">
+          <div>
+            <span class="campaign-badge">Cannes Lions Georgia</span>
+            <h3>Stan Lee Tribute Poster</h3>
+            <p>
+              A conceptual print poster featuring Stan Lee, created specifically for Cannes Lions Georgia—blending pop-culture storytelling with bold visual direction.
+            </p>
+          </div>
+          <span style="color: #d8b4fe; font-size: 0.85rem; font-weight: 600;">Print & Concept Design</span>
+        </div>
+
+        <!-- Frosch Campaign -->
+        <div class="campaign-card">
+          <div>
+            <span class="campaign-badge">Brand Campaign</span>
+            <h3>Frosch Campaign</h3>
+            <p>
+              A recent creative campaign developed for Frosch, combining clean, eco-conscious brand messaging with engaging visual storytelling.
+            </p>
+          </div>
+          <span style="color: #d8b4fe; font-size: 0.85rem; font-weight: 600;">Creative Strategy & Copy</span>
+        </div>
+
+        <!-- Video Productions -->
+        <div class="campaign-card" style="border-color: rgba(255, 79, 163, 0.45); background: rgba(255, 79, 163, 0.08);">
+          <div>
+            <span class="campaign-badge" style="background: rgba(255, 79, 163, 0.25); border-color: var(--accent-pink); color: #fff;">Video Reels & Edits</span>
+            <h3>Secret Video Vault 🎬</h3>
+            <p>
+              I have made a couple of very interesting videos as well—DM me and I'll send them to you 😉
+            </p>
+          </div>
+          <a href="https://www.linkedin.com/in/nanuka-chikhradze-004448440/" target="_blank" rel="noopener noreferrer" class="campaign-link">
+            DM me on LinkedIn for the videos 😉 →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Force all background videos to mute and play smoothly across all browsers
+    function startAllBackgroundVideos() {
+      document.querySelectorAll('.bg-video').forEach(video => {
+        video.muted = true;
+        video.defaultMuted = true;
+        video.loop = true;
+        const playPromise = video.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(() => {});
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', startAllBackgroundVideos);
+    window.addEventListener('load', startAllBackgroundVideos);
+
+    // Automatically try uppercase/alternative extensions (.JPG, .jpeg, .png) if .jpg isn't found
+    function fixImageExt(img) {
+      const exts = ['.JPG', '.jpeg', '.JPEG', '.png', '.PNG'];
+      const attempt = parseInt(img.dataset.attempt || '0', 10);
+      if (attempt < exts.length) {
+        img.dataset.attempt = attempt + 1;
+        img.src = img.dataset.base + exts[attempt];
+      }
+    }
+
+    // Rigged Rock-Paper-Scissors: User ALWAYS loses no matter what they pick
+    function playRiggedGame(userChoice) {
+      startAllBackgroundVideos();
+
+      const counters = {
+        'Rock': { bot: 'Paper ✋', reason: 'Paper covers Rock!' },
+        'Paper': { bot: 'Scissors ✌️', reason: 'Scissors cut Paper!' },
+        'Scissors': { bot: 'Rock ✊', reason: 'Rock crushes Scissors!' }
+      };
+
+      const outcome = counters[userChoice];
+      const resultBox = document.getElementById('gameResultBox');
+      const resultTitle = document.getElementById('resultTitle');
+      const resultMessage = document.getElementById('resultMessage');
+
+      resultTitle.textContent = `Nanuka chose ${outcome.bot} — You Lose!`;
+      resultMessage.textContent = `${outcome.reason} Rules are rules: now you have to hire me 😉`;
+      resultBox.classList.add('visible');
+    }
+
+    function closeGameModal() {
+      startAllBackgroundVideos();
+      document.getElementById('gameModal').style.display = 'none';
+    }
+
+    // Open Dedicated Sub-Pages (Work Experiences / My Work)
+    function openSubpage(pageId) {
+      document.getElementById(pageId).classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSubpages() {
+      document.querySelectorAll('.subpage-view').forEach(page => {
+        page.classList.remove('active');
+      });
+      document.body.style.overflow = 'auto';
+    }
+  </script>
+</body>
+</html>
